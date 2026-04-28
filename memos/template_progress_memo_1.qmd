@@ -4,7 +4,7 @@ subtitle: |
   | Final Project 
   | Data Science 3 with R (STAT 301-3)
 author:
-  - name: GROUP MEMBER 1
+  - name: Harper Klibanoff
   - name: GROUP MEMBER 2
   - name: GROUP MEMBER 3
   - name: GROUP MEMBER 4
@@ -60,6 +60,9 @@ toy 1
 ## Why this data
 
 toy 2
+
+## Prediction Problem
+This is a classification prediction problem aiming to predict whether students will drop out, remain enrolled, or graduate from college. The outcome variable is called `target` in the original dataset, but may be renamed to better capture what it's measuring during data cleaning. We thought this would be an interesting topic to predict because whether or not someone graduates from college can have a major impact on the future job and life opportunities available to them. This dataset contains predictor variables outside the control of individuals, such as their nationality or mother's level of education, as well as variables within their control, such as the type of application they submitted and their marital status. It's valuable to learn how both fixed and flexible variables in one's life can predict educational outcomes because it provides the opportunity to help people who show signs that they may struggle in the future to continue pursuing their education.
 
 ## Data quality & complexity check
 
