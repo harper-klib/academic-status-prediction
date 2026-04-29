@@ -5,7 +5,7 @@ subtitle: |
   | Data Science 3 with R (STAT 301-3)
 author:
   - name: Harper Klibanoff
-  - name: GROUP MEMBER 2
+  - name: Samantha Cerda 
   - name: GROUP MEMBER 3
   - name: GROUP MEMBER 4
 date: today
@@ -28,34 +28,18 @@ reference-location: margin
 citation-location: margin 
 ---
 
-::: {.callout-important}
-## Memo format
-
-Like all other submissions for this course, we expect the memo to be neat and well organized. This a template to get you started. 
-
-You should make this document your own. You should remove this block when making this document your own.
-
-:::
-
 ::: {.callout-tip icon=false}
 
 ## Github Repo Link
 
-To link to your github **repo**sitory, appropriately edit the example link below. Meaning replace `https://your-github-repo-url` with your github repo url. Suggest verifying the link works before submitting.
+[Here](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
 
-[https://your-github-repo-url](https://your-github-repo-url)
-
-:::
-
-::: {.callout-warning}
-GitHub (free account) cannot store large files. If you try to commit and push a large dataset you will have an ERROR! Any file over 100 MB (100,000 KB) needs to be added to the `.gitignore` file BEFORE committing.
-
-**May need to do that for files in your final project!**
 :::
 
 ## Data source
 
-toy 1
+This dataset gathers information on 4,424  undergraduate students across 8 degree program. It originates from a Portuguese higher education institution, but it was shared by Adil Shamim. 
+
 
 ## Why this data
 
