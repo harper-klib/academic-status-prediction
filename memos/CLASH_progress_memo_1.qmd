@@ -7,7 +7,7 @@ author:
   - name: Harper Klibanoff
   - name: Samantha Cerda 
   - name: Lidia Mora Gallegos
-  - name: GROUP MEMBER 4
+  - name: Cecilia Jacobson
 date: today
 
 format:
@@ -32,7 +32,7 @@ citation-location: margin
 
 ## Github Repo Link
 
-[Here](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
+[Final Project GitHubRepo](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
 
 :::
 
@@ -67,7 +67,7 @@ This means that imputation and other similar steps that deal with missingness pr
 library(tidyverse)
 library(naniar)
 
-academics <- read_csv("students_dropout_academic_success.csv") %>% 
+academics <- read_csv("../data/students_dropout_academic_success.csv") %>% 
   janitor::clean_names()
 
 gg_miss_var(academics)
@@ -121,8 +121,8 @@ academics %>%
 
 ## Potential data issues
 
-toy 4
+The only potential issue we see at the moment is problems with handling the categorical outcome variable, because it has three levels. We are confident we're up to the challenge, but seeing as we're used to an outcome variable with just two levels, we may run into some obstacles along the way.
 
 ## Misc
 
-Blah Blah
+We plan to start a more in-depth analysis of the dataset in the next two weeks, using this time to finish up making any needed adjustments that we deem necessary. Then, we'll use that EDA to build the best recipes possible. We'll be sure to start training the models at least 2-3 weeks before the project is due to guarentee that we have enough time to tackle any issues that may arise.
