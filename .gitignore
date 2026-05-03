@@ -40,3 +40,5 @@
 # Terminal code to find files that are too large
 # find . -size +100M | sed 's|^\./||g' | cat >> .gitignore; awk '!NF || !seen[$0]++' .gitignore
 .positai
+data/students_dropout_academic_success.csv
+memos/students_dropout_academic_success.csv

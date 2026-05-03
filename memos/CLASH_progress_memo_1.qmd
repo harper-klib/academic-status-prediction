@@ -6,7 +6,7 @@ subtitle: |
 author:
   - name: Harper Klibanoff
   - name: Samantha Cerda 
-  - name: GROUP MEMBER 3
+  - name: Lidia Mora Gallegos
   - name: GROUP MEMBER 4
 date: today
 
@@ -52,7 +52,33 @@ This is a classification prediction problem aiming to predict whether students w
 
 ## Data quality & complexity check
 
-toy 3 
+The dataset contains 37 variables and 4424 observations. There is one target variable with three outcomes: Dropout, Enrolled, Graduate. 
+
+The raw data from Kaggle contains 1 character and 36 numeric variables. Upon further inspection we can see that about half of the variables are actually categorical but were stored with keys that are currently being read as integers. About 19 of the variables, including the target variable, are categorical while the remaining 18 are numeric. 
+
+There are no apparent missingness issues. On the dataset's Kaggle page the researchers that compiled this data claim to have done extensive cleaning to ensure there were no missing values. 
+This means that imputation and other similar steps that deal with missingness problems will likely not be needed. @fig-1 is a preliminary missingness check of the entire data and corroborates this claim that there is no missingness. 
+
+```{r} 
+#| echo: false
+#| label: fig-1
+#| fig-cap: "Missingness Plot"
+
+library(tidyverse)
+library(naniar)
+
+academics <- read_csv("students_dropout_academic_success.csv") %>% 
+  janitor::clean_names()
+
+gg_miss_var(academics)
+
+```
+
+The data appears "tidy" enough for our analysis. Every row represents one student, every column represents one variable, and the target variable is stored in a separate column. 
+
+The data will require some preprocessing as many categorical variables are numerically encoded in the original dataset. Variables like gender, marital status, application mode, and nationality should be treated as categorical variables rather than continuous numeric variables.
+
+In addition to dealing with missingness, the documentation on Kaggle indicates that the original researchers also addressed outliers, inconsistencies, and other anomalies within the dataset prior to publishing on Kaggle. However, additional checks for outliers and class imbalances will still be useful prior to further modeling steps. 
 
 ## Potential data issues
 
