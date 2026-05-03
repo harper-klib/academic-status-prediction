@@ -80,6 +80,45 @@ The data will require some preprocessing as many categorical variables are numer
 
 In addition to dealing with missingness, the documentation on Kaggle indicates that the original researchers also addressed outliers, inconsistencies, and other anomalies within the dataset prior to publishing on Kaggle. However, additional checks for outliers and class imbalances will still be useful prior to further modeling steps. 
 
+## Target Variable Analysis
+
+```{r echo=FALSE}
+#| label: tbl-1
+#| tbl-cap: "Stat Summary"
+
+academics <- academics %>% 
+  mutate(target = factor(target, levels = c("Graduate", "Enrolled", "Dropout")))
+
+stat_summary <- academics %>%
+  count(target) %>%
+  mutate(
+    Proportion = n / sum(n),
+    Percentage = scales::percent(Proportion, accuracy = 0.1)
+  ) %>%
+  arrange(desc(n))
+
+knitr::kable(stat_summary)
+
+```
+@tbl-1 displays statistical summaries of the target variable. It reveals a class imbalance, with 49.9% of the observations being graduates, 32.1% being dropouts and 17.9% being enrolled. While not extreme, it is important to note for future model performance and later evaluation choices.
+
+```{r}
+#| echo: false
+#| label: fig-2
+#| fig-cap: "Target Variable Visualization"
+
+academics %>% 
+  count(target) %>% 
+  ggplot(aes(x = target, y = n, fill = target)) + 
+  geom_col() +
+  geom_text(aes(label = n)) + 
+  labs(title = "Distribution of target variable", x = NULL, y = "Count") + 
+  theme_minimal() + 
+  theme(legend.position = "none")
+  
+```
+@fig-2 shows a bar chart with the amount of observations of each class in the target variable. The enrolled class is the minority, representing less than 1/5th of the dataset. However, there is ambiguity with the class as their academic outcome is unknown, instead of a negative or positive. How to manage the nature of the class should be considered for future model building and feature engineering. Overall, the target variable has no missingness, does not have a severe class imbalance, and looks suitable for feature engineering and model construction. 
+
 ## Potential data issues
 
 toy 4
