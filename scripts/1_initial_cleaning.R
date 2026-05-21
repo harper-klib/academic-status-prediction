@@ -14,5 +14,15 @@ academics <- read_csv("data/students_dropout_academic_success.csv") |>
 gg_miss_var(academics)
 
 # target needs to be factor
-# factor: 
+# factor: marital_status
 skim_without_charts(academics)
+
+academics |> 
+  mutate(
+    marital_status = factor(
+      marital_status, 
+      levels = c(1, 2, 3, 4, 5, 6), 
+      labels = c("single", "married", "widower", "divorced", "facto union", "legally separated")
+    ), 
+    marital_status = fct_relevel(marital_status, "single", "married", "widower", "divorced", "facto union", "legally separated"))
+  )
