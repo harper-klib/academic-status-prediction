@@ -1,0 +1,52 @@
+---
+title: "Progress Memo 1"
+subtitle: |
+  | Final Project 
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Harper Klibanoff
+  - name: Samantha Cerda 
+  - name: Lidia Mora Gallegos
+  - name: Cecilia Jacobson
+date: today
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
+---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Final Project GitHubRepo](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
+
+:::
+
+## Analysis plan 
+
+We performed an 80/20 split due to having a large dataset. During k-fold cross validation, we implemented 5 folds and 3 repeats since it is a standard. Additionally, we did not want to use up too much computational resources. 
+model types: 
+recipes:
+assessment metric: 
+
+## Baseline model 
+
+## Elastic Net model 
+
+## Potential issues/concerns
+
+## Next steps
