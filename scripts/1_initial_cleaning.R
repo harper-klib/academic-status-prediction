@@ -24,5 +24,5 @@ academics |>
       levels = c(1, 2, 3, 4, 5, 6), 
       labels = c("single", "married", "widower", "divorced", "facto union", "legally separated")
     ), 
-    marital_status = fct_relevel(marital_status, "single", "married", "widower", "divorced", "facto union", "legally separated"))
+    marital_status = fct_relevel(marital_status, "single", "married", "widower", "divorced", "facto union", "legally separated")
   )
