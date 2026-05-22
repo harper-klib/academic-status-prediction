@@ -28,43 +28,45 @@ academics |>
     marital_status = fct_relevel(marital_status, 
                                  "single", "married", "widower", "divorced", 
                                  "facto union", "legally separated"), 
-    application_mode = factor(
-      application_mode, 
-      levels = c(1, 2, 5, 7, 10, 15, 16, 17, 18, 26, 27, 39, 42, 43, 44, 51, 
-                 53, 57), 
-      labels = c("1st phase - general contingent", "Ordinance No. 612/93 5", 
-                 "1st phase - special contingent (Azores Island)", 
-                 "Holders of other higher courses", "Ordinance No. 854-B/99", 
-                 "International student (bachelor)", 
-                 "1st phase - special contingent (Madeira Island)", 
-                 "2nd phase - general contingent", 
-                 "3rd phase - general contingent", 
-                 "Ordinance No. 533-A/99, item b2) (Different Plan)", 
-                 "Ordinance No. 533-A/99, item b3 (Other Institution)", 
-                 "Over 23 years old", "Transfer", "Change of course", 
-                 "Technological specialization diploma holders", 
-                 "Change of institution/course", "Short cycle diploma holders", 
-                 "Change of institution/course (International)")
-    ), 
+    application_mode = factor(application_mode, ordered = TRUE), 
     application_order = factor(application_order, ordered = TRUE), 
-    course = factor(
-      course, 
-      levels = c(33, 171, 8014, 9003, 9070, 9085, 9119, 9130, 9147, 9238, 9254, 
-                 9500, 9556, 9670, 9773, 9853, 9991), 
-      labels = c("Biofuel Production Technologies", 
-                 "Animation and Multimedia Design", 
-                 "Social Service (evening attendance)", "Agronomy", 
-                 "Communication Design", "Veterinary Nursing", 
-                 "Informatics Engineering", "Equinculture", "Management", 
-                 "Social Service", "Tourism", "Nursing", "Oral Hygiene", 
-                 "Advertising and Marketing Management", 
-                 "Journalism and Communication", "Basic Education", 
-                 "Management (evening attendance)")
-    ), 
+    course = factor(course, ordered = TRUE), 
     daytime_evening_attendance = factor(
       daytime_evening_attendance, 
       levels = c(0, 1), 
-      labels = c("evening", "daytime", "widower", "divorced", "facto union", 
-                 "legally separated")
-    )
+      labels = c("evening", "daytime")
+    ), 
+    previous_qualification = factor(previous_qualification, ordered = TRUE), 
+    nacionality = 
   )
+
+# codebook labeling
+
+# application_mode: 
+# "1st phase - general contingent", "Ordinance No. 612/93 5", 
+# "1st phase - special contingent (Azores Island)", 
+# "Holders of other higher courses", "Ordinance No. 854-B/99", 
+# "International student (bachelor)", 
+# "1st phase - special contingent (Madeira Island)", 
+# "2nd phase - general contingent", 
+# "3rd phase - general contingent", 
+# "Ordinance No. 533-A/99, item b2) (Different Plan)", 
+# "Ordinance No. 533-A/99, item b3 (Other Institution)", 
+# "Over 23 years old", "Transfer", "Change of course", 
+# "Technological specialization diploma holders", 
+# "Change of institution/course", "Short cycle diploma holders", 
+# "Change of institution/course (International)"
+
+# application_order: 
+# "Biofuel Production Technologies", 
+# "Animation and Multimedia Design", 
+# "Social Service (evening attendance)", "Agronomy", 
+# "Communication Design", "Veterinary Nursing", 
+# "Informatics Engineering", "Equinculture", "Management", 
+# "Social Service", "Tourism", "Nursing", "Oral Hygiene", 
+# "Advertising and Marketing Management", 
+# "Journalism and Communication", "Basic Education", 
+# "Management (evening attendance)"
+
+# previous_qualification: 
+# https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
