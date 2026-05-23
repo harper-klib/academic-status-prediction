@@ -17,7 +17,7 @@ gg_miss_var(academics)
 # looking at og source to factor appropriate vars 
 skim_without_charts(academics)
 
-academics |> 
+academics_clean <- academics |> 
   mutate(
     marital_status = factor(
       marital_status, 
@@ -38,9 +38,9 @@ academics |>
     ), 
     previous_qualification = factor(previous_qualification, ordered = TRUE), 
     nacionality = factor(
-      marital_status, 
+      nacionality, 
       levels = c(1, 2, 6, 11, 13, 14, 17, 21, 22, 24, 25, 26, 32, 41, 62, 100, 
-                 101, 103, 105, 108, 109, ), 
+                 101, 103, 105, 108, 109), 
       labels = c("Portuguese", "German", "Spanish", "Italian", "Dutch", 
                  "English", "Lithuanian", "Angolan", "Cape Verdean", "Guinean", 
                  "Mozambican", "Santomean", "Turkish", "Brazilian", "Romanian", 
@@ -52,7 +52,7 @@ academics |>
     mothers_occupation = factor(mothers_occupation, ordered = TRUE), 
     fathers_occupation = factor(fathers_occupation, ordered = TRUE), 
     displaced = factor(
-      daytime_evening_attendance, 
+      displaced, 
       levels = c(0, 1), 
       labels = c("no", "yes")
     ), 
@@ -89,6 +89,13 @@ academics |>
     target = as.factor(target)
   )
 
+# getting rid of enrolled observations since only interested in results 
+academics_subset <- academics_clean |> 
+  filter(target != "Enrolled")
+
+academics_clean <- academics_subset |> 
+  mutate(target = fct_drop(target))
+
 # codebook labeling
 
 # application_mode: 
@@ -122,3 +129,6 @@ academics |>
 # mothers_occupation: 
 # fathers_occupation: 
 # https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
+
+# save ----
+save(academics_clean, file = "data/clean/academics_clean.rda")
