@@ -37,7 +37,20 @@ academics |>
       labels = c("evening", "daytime")
     ), 
     previous_qualification = factor(previous_qualification, ordered = TRUE), 
-    nacionality = 
+    nacionality = factor(
+      marital_status, 
+      levels = c(1, 2, 6, 11, 13, 14, 17, 21, 22, 24, 25, 26, 32, 41, 62, 100, 
+                 101, 103, 105, 108, 109, ), 
+      labels = c("Portuguese", "German", "Spanish", "Italian", "Dutch", 
+                 "English", "Lithuanian", "Angolan", "Cape Verdean", "Guinean", 
+                 "Mozambican", "Santomean", "Turkish", "Brazilian", "Romanian", 
+                 "Moldova (Republic of)", "Mexican", "Ukrainian", "Russian", 
+                 "Cuban", "Colombian")
+    ), 
+    mothers_qualification = factor(mothers_qualification, ordered = TRUE), 
+    fathers_qualification = factor(fathers_qualification, ordered = TRUE),
+    mothers_occupation = factor(mothers_occupation, ordered = TRUE), 
+    fathers_occupation = factor(fathers_occupation, ordered = TRUE), 
   )
 
 # codebook labeling
@@ -69,4 +82,7 @@ academics |>
 # "Management (evening attendance)"
 
 # previous_qualification: 
+# mothers_qualification: 
+# mothers_occupation: 
+# fathers_occupation: 
 # https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success
