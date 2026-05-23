@@ -51,6 +51,42 @@ academics |>
     fathers_qualification = factor(fathers_qualification, ordered = TRUE),
     mothers_occupation = factor(mothers_occupation, ordered = TRUE), 
     fathers_occupation = factor(fathers_occupation, ordered = TRUE), 
+    displaced = factor(
+      daytime_evening_attendance, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    educational_special_needs = factor(
+      educational_special_needs, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    debtor = factor(
+      debtor, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    tuition_fees_up_to_date = factor(
+      tuition_fees_up_to_date, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    gender = factor(
+      gender, 
+      levels = c(0, 1), 
+      labels = c("female", "male")
+    ), 
+    scholarship_holder = factor(
+      scholarship_holder, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    international = factor(
+      international, 
+      levels = c(0, 1), 
+      labels = c("no", "yes")
+    ), 
+    target = as.factor(target)
   )
 
 # codebook labeling
