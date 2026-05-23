@@ -87,14 +87,17 @@ academics_clean <- academics |>
       labels = c("no", "yes")
     ), 
     target = as.factor(target)
+  ) |> 
+  rename(
+    academic_status = target # better representative
   )
 
 # getting rid of enrolled observations since only interested in results 
 academics_subset <- academics_clean |> 
-  filter(target != "Enrolled")
+  filter(academic_status != "Enrolled")
 
 academics_clean <- academics_subset |> 
-  mutate(target = fct_drop(target))
+  mutate(academic_status = fct_drop(academic_status))
 
 # codebook labeling
 
