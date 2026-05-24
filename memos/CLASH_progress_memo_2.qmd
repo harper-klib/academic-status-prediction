@@ -39,9 +39,15 @@ citation-location: margin
 ## Analysis plan 
 
 We performed an 80/20 split due to having a large dataset. During k-fold cross validation, we implemented 5 folds and 3 repeats since it is a standard. Additionally, we did not want to use up too much computational resources. 
-model types: 
-recipes:
-assessment metric: 
+
+**Model Types:** 
+
+**Recipes:** 
+We are planning on creating four recipes: two simple recipes and two complex ones. One simple and one complex recipe will be made specifically for tree-based models, which have some different cleaning/feature engineering requirements than other types of models. The other simple and complex recipes will be used for all the other model types we're using. 
+
+During our data cleaning we handled issues involving variables types, taking care of changing any variable types necessary at the beginning so that we don't have to deal with that in the recipes. During EDA, we discovered that there is no missingness in the data, so we know our recipes will not need to involve imputation. We also explored some relationships/interactions between variables, which we may choose to account for using steps in our recipes.
+
+**Assessment Metric:** 
 
 ## Baseline model 
 
