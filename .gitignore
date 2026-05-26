@@ -42,3 +42,5 @@
 .positai
 data/students_dropout_academic_success.csv
 memos/students_dropout_academic_success.csv
+recipes/*.rda
+results/*.rda
