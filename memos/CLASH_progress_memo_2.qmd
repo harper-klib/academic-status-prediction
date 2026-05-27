@@ -50,8 +50,53 @@ During our data cleaning we handled issues involving variables types, taking car
 **Assessment Metric:** 
 
 ## Baseline model 
+Our baseline model was a logistic regression model fit using the basic recipe. This was included as a comparison point for other more complex models. The model was fit using repeated k-fold cross-validation on the training data. 
 
 ## Elastic Net model 
+We also fit an elastic net logistic regression model. Elastic net combines ridge and lasso penalties. We tuned both the penalty and mixture using ranges of [-10, 0] and [0, 1] respectively. The penalty controls the amount of regularization, a higher penalty increases the regularization. The mixture dictates the ratio of the penalty and determines how much our model acts like Lasso (Mixture = 1) or Ridge (Mixture = 0). We used the same basic recipe as in the baseline model.
+
+## Results
+
+@tbl-1 demostrates the fitted results for both the baseline logistic regression model and the elastic net model. The results indicate that using more complicated models results in a marked improvement from baseline models as the elastic net model had a 10% improvement in its ROC AUC compared to the baseline model. The higher the ROC AUC the better as it indicates that our model can distinguish well between the two target outcomes. 
+
+```{r} 
+#| echo: FALSE
+#| label: tbl-1
+#| tbl-cap: "Model Performance for baseline and Elastic Net Models"
+
+library(tidymodels)
+library(tidyverse)
+tidymodels_prefer()
+library(here)
+
+load(here("results/null_fit.rda"))
+load(here("results/tuned_elastic.rda"))
+
+baseline_results <- collect_metrics(null_fit) %>% 
+  filter(.metric %in% c("roc_auc")) %>% 
+  select(.metric, mean, std_err) %>% 
+  mutate(model = "Baseline Logistic Regression")
+
+best_elastic <- select_best(tuned_elastic, metric = "roc_auc")
+
+elastic_results <- collect_metrics(tuned_elastic) %>% 
+  semi_join(best_elastic, by = c("penalty", "mixture")) %>% 
+  filter(.metric %in% c("roc_auc")) %>% 
+  select(.metric, mean, std_err, penalty, mixture) %>% 
+  mutate(model = "Elastic Net Logistic Regression")
+
+results <- bind_rows(
+  baseline_results %>% 
+    mutate(penalty = NA, mixture = NA), 
+  elastic_results
+) %>% 
+  select(model, penalty, mixture, .metric, mean, std_err) %>% 
+  mutate(across(where(is.numeric), round, 3))
+
+results %>% knitr::kable()
+
+```
+
 
 ## Potential issues/concerns
 
