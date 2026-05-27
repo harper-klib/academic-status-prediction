@@ -38,16 +38,23 @@ citation-location: margin
 
 ## Analysis plan 
 
-We performed an 80/20 split due to having a large dataset. During k-fold cross validation, we implemented 5 folds and 3 repeats since it is a standard. Additionally, we did not want to use up too much computational resources. 
+We performed an 80/20 split due to having a large dataset. During k-fold cross validation, we implemented 5 folds and 3 repeats since it is a standard. Additionally, we did not want to use up too much computational resources.
 
-**Model Types:** 
+## Model Types
 
-**Recipes:** 
+We are going to build nine model types, including tuning where required. Afterward, we will be tuning and refining the best-performing models out of the 9. The first two models, which have already been fitted, are Logistic Regression (acting as a null model) and Elastic Net. The logistic regression model serves as the baseline to note if complexity will benefit future models. The elastic net model combines ridge and lasso regularization to assist with feature selection and prevent overfitting, yielding more interpretable results than more complex models. The tree-based models we are using are Random Forest and Boosted Tree, as they handle non-linear relationships and interactions well and are robust to outliers. It is important to handle the complexity of outliers, as this data reflects the real-life, complex decision to drop out of school. Other non-parametric models we are using are MARS and KNN. MARS is useful because it provides a balance of interpretability and flexibility, while KNN makes no assumptions about the structure or shape of the data. 
+
+Furthermore, we will use an SVM model, likely with a Radial Basis Function kernel, as it discovers non-linear decision boundaries and can handle complexity, especially compared to a linear kernel. Another key model we will use is a single-layer neural network to capture complex nonlinear patterns, which can serve as a basis for justifying more complex models if needed. Finally, we will incorporate an ensemble model once all candidate models are finalized. An ensemble model will be effective at determining the best possible model by assigning weights based on each model's contribution to predictive accuracy. 
+
+## Recipes
+
 We are planning on creating four recipes: two simple recipes and two complex ones. One simple and one complex recipe will be made specifically for tree-based models, which have some different cleaning/feature engineering requirements than other types of models. The other simple and complex recipes will be used for all the other model types we're using. 
 
 During our data cleaning we handled issues involving variables types, taking care of changing any variable types necessary at the beginning so that we don't have to deal with that in the recipes. During EDA, we discovered that there is no missingness in the data, so we know our recipes will not need to involve imputation. We also explored some relationships/interactions between variables, which we may choose to account for using steps in our recipes.
 
-**Assessment Metric:** 
+## Assessment Metric
+
+We chose ROC-AUC as the primary metric as it measures how well the model distinguishes between the classes (Dropout and Graduate) across all classification thresholds. ROC-AUC measures how well our models distinguish the positive class from the negative class. We will also use Accuracy as a secondary metric. Because our dataset has a moderate imbalance, Accuracy can be misleading, as the model could perform well by predicting the majority class, Graduate, most of the time. Accuracy is useful as a secondary metric as it is interpretable and easy to communicate for a general understanding of model performance. We will use a Confusion Matrix for the final model, as it provides a holistic view of how the model successfully classifies Graduates versus Dropouts.  
 
 ## Baseline model 
 Our baseline model was a logistic regression model fit using the basic recipe. This was included as a comparison point for other more complex models. The model was fit using repeated k-fold cross-validation on the training data. 
@@ -97,7 +104,10 @@ results %>% knitr::kable()
 
 ```
 
-
 ## Potential issues/concerns
 
+While there are no concerns with our analysis plan, there are some issues to note for our project. It is important to be aware that we are constructing our models with a slight class imbalance, which could introduce bias. Furthermore, our prediction problem relates to a larger issue: the accessibility of education and the factors that contribute to dropout rates. Due to the real-world complexity, we are likely dealing with multicollinearity, and many of our models behave like a 'black box', which prevents us from understanding which important factors contribute to graduate vs dropout rates. 
+
 ## Next steps
+
+Our next steps will be to develop our recipes to continue fitting and building our models, including the non-parametric and tree-based models. While we have a basic recipe, we need to build a tree-focused recipe and develop more complex versions of both. Additionally, we need to continue writing the code to fit and build the seven leftover models. After that, we can begin our analysis and tuning for the more complex models. Finally, we will construct the ensemble model and conduct model comparison and selection to achieve the final fit and evaluation. 
