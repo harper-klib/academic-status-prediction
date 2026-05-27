@@ -1,7 +1,7 @@
 ---
 title: "Predicting Students' Academic Completion"
 subtitle: |
-  | Final Project 
+  | Predicting Student's Academic Completion
   | Data Science 3 with R (STAT 301-3)
 author:
   - name: Harper Klibanoff
