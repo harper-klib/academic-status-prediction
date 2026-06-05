@@ -24,3 +24,11 @@ save(rec_basic, file = "recipes/rec_basic.rda")
 
 # Simple Recipe Tree ------------------------------------------------------
 
+rec_basic_tree <- recipe(academic_status ~ ., data = academics_train) %>% 
+  step_zv(all_predictors()) %>% 
+  step_dummy(all_nominal_predictors(), one_hot = TRUE) %>% 
+  step_nzv(all_predictors())
+
+rec_basic_tree %>% prep() %>% bake(new_data = NULL)
+
+save(rec_basic_tree, file = "recipes/rec_basic_tree.rda")
