@@ -44,3 +44,8 @@ tuned_knn <- tune_grid(knn_wkflow, resamples = academics_fold, metrics = metrics
 knn_roc_auc_metric <- show_best(tuned_knn, metric = "roc_auc")
 
 knn_acc_metric <- show_best(tuned_knn, metric = "accuracy")
+
+# Save
+save(tuned_knn, file = "results/tuned_knn.rda")
+save(knn_roc_auc_metric, file = "results/knn_roc_auc_metric.rda")
+save(knn_acc_metric, file = "results/knn_acc_metric.rda")
