@@ -28,3 +28,48 @@ reference-location: margin
 citation-location: margin 
 ---
 
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Final Project GitHub Repo](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
+
+:::
+
+## Introduction
+The objective of this project is to build a model that predicts whether a student will drop out or graduate from a higher education institution. While the original dataset contains three academic outcomes, this project focuses only on final outcomes: Dropout and Enrolled.
+
+Predicting student academic outcomes is useful because dropping out can have serious consequences for students. By being able to identify students who may be at a higher risk of dropping out, institutions can provide support through advising, tutoring, and other programs before the student reaches the point of dropout. The goal of this project is to use demographic, socioeconomic, and academic data to help predict outcomes. 
+
+This project uses the Student Dropout & Success Prediction Dataset from Kaggle.^[Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.] It was shared on the platform by Adil Shamin and originates from Portuguese higher education institutions. The dataset contains information about students including demographics, academics, educational background, and financial status. 
+
+## Data Overview 
+
+The original dataset contains the information of 4,424 students from 8 programs. The cleaned dataset removed all observations labeled as Enrolled, as these students did not have a final academic outcome yet. After filtering, the response variable contains two classes: Dropout and Graduate. 
+
+A missingness check of the entire dataset was conducted and demonstrated no apparent missingness issues. The lack of missingness indicates that imputation steps will likely not be necessary during preprocessing. 
+
+The distribution of the response variable shows some imbalance between both academic outcomes. In the training data, there are 1767 Graduate observations and 1136 Dropout observations. While this indicates that there is some imbalance, it is not severe enough to require upsampling or downsampling. 
+
+The dataset includes both numeric and categorical predictors. After cleaning, there are 19 factor variables and 18 numeric variables. Many variables were converted from numeric codes into factors because they represent categories rather than numeric quantities. Several factor variables have many levels which may need to be handled carefully during preprocessing because they could create many dummy variables. Additionally, the numeric variables demonstrate some skewness, in particular those related to enrollment age and curricular units. This skewness makes sense because enrollment ages, grades, and credit information are not always evenly distributed among students. 
+
+Several relationships were found during data exploration of the training set. These relationships may be useful during feature engineering. For example, mother and father qualifications appear to be related and their occupations also appear to have a strong positive relationship. Some financial variables are also related, for example, students who are not up to date on their tuition fees are more likely to be in debt. Additionally, marital status and age of enrollment is also related as single students are typically younger than students in other marital categories. Finally, the gender distribution demonstrates that there are nearly twice as many female students than male students in this sample. 
+
+Overall, the data appears to be appropriate for building a predictive classification model. The response variable does not have an extreme imbalance, missingness is not a problem, and the predictors include a mix of demographic, academic, and financial information that will help explain differences between student academic outcomes. 
+
+## Methods
+
+## Model Building and Selection Results
+
+## Model Refinement 
+
+## Final Model Analysis
+
+## Conclusion
+
+## Comment on Generative AI Use
+
+## References 
+
+## Appendix: Tuning Analysis 
+
