@@ -7,6 +7,7 @@ library(tidyverse)
 tidymodels_prefer()
 library(here)
 library(future)
+library(stacks)
 
 load("recipes/rec_basic_tree.rda")
 load("data/clean/academics_fold.rda")
@@ -39,7 +40,7 @@ set.seed(444)
 metrics <- metric_set(roc_auc, accuracy)
 
 tuned_bt <- tune_grid(bt_wkflow, resamples = academics_fold, metrics = metrics,
-                      grid = bt_grid, control = control_grid(save_workflow = TRUE))
+                      grid = bt_grid, control = control_stack_grid())
 
 # outcome metric
 bt_roc_auc_metric <- show_best(tuned_bt, metric = "roc_auc")

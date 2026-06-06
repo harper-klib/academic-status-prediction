@@ -7,6 +7,7 @@ library(tidyverse)
 tidymodels_prefer()
 library(here)
 library(future)
+library(stacks)
 
 load(here("recipes/rec_basic.rda"))
 load(here("data/clean/academics_fold.rda"))
@@ -43,7 +44,7 @@ tuned_elastic <- tune_grid(
   resamples = academics_fold,
   grid = elastic_grid,
   metrics = metric_set(accuracy, roc_auc),
-  control = control_grid(save_workflow = TRUE)
+  control = control_stack_grid()
 )
 
 save(tuned_elastic,
