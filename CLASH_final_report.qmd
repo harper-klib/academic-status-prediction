@@ -37,7 +37,7 @@ citation-location: margin
 :::
 
 ## Introduction
-The objective of this project is to build a model that predicts whether a student will drop out or graduate from a higher education institution. While the original dataset contains three academic outcomes, this project focuses only on final outcomes: Dropout and Enrolled.
+The objective of this project is to build a model that predicts whether a student will drop out or graduate from a higher education institution. While the original dataset contains three academic outcomes, this project focuses only on final outcomes: Dropout and Graduate.
 
 Predicting student academic outcomes is useful because dropping out can have serious consequences for students. By being able to identify students who may be at a higher risk of dropping out, institutions can provide support through advising, tutoring, and other programs before the student reaches the point of dropout. The goal of this project is to use demographic, socioeconomic, and academic data to help predict outcomes. 
 
@@ -110,6 +110,11 @@ load(here::here("results/best_params_table.rda"))
 knitr::kable(best_params_table)
 ```
 
+Feature engineering differences appeared to matter depending on the model type. The linear-based models used a basic recipe with dummy encoding, near-zero variance filtering, and normalization. The tree-based models used a tree recipe that did not normalize predictors and used one-hot encoding. A more complex recipe with interaction terms was explored for the elastic net model. However, the refined model did not show an increase in ROC-AUC. This was somewhat surprising because interaction terms are often useful in linear models for capturing relationships that may not be represented by the model at first. The lack of significant improvement suggests that the original predictors and basic preprocessing steps already captured most of the relevant predictive information in the dataset. 
+
+Overall, model results were not suprising. It was somewhat expected that the ensemble model would perform best because it combined several different model types rather than relying on a single modeling approach. The ensemble was able to benefit from the strengths of linear, tree-based, and nonlinear models. It was also not surprising that boosted trees performed well because tree-based methods are often effective at capturing patterns and relationships in data. However, elastic net’s performance was notable because it achieved a ROC AUC similar to that of boosted trees while being much more computationally efficient. 
+
+
 ## Model Refinement 
 The models we chose to refine were the Ensemble model, Elastic Net model, Boosted Trees model, and the MARS model. These models had the highest ROC AUC scores. Additionally, we chose these models since they were different enough from each other to consider further modifications. For more in depth tuning parameter analysis, check out @sec-appendix-tuning. 
 
@@ -126,7 +131,7 @@ load("results/model_comparison_table.rda")
 knitr::kable(model_comparison_table)
 
 ```
-@tbl-model-metrics shows the final results, with the mean ROC-AUC, mean accuracy, standard errors and runtimes. The ensemble runtime is short because it incorporates the results of the previous run models and blends them. Furthermore, it shows that the ensemble model performed better than any other model, with an ROC-AUC of 0.9957 and accuracy of 0.912. Thus, it is our final model. The second best performing models were Boosted Tree and Elastic Net. Boosted Tree had a higher performing ROC-AUC of 0.9534, while Elastic Net had 0.9533, but Elastic Net had a higher performing accuracy 0.9075. Since the models performance were close, Elastic Net's runtime of 55.65 seconds would make it the second-best performing model. 
+@tbl-model-metrics shows the final results, with the mean ROC-AUC, mean accuracy, standard errors and runtimes. The ensemble runtime is short because it incorporates the results of the previous run models and blends them. Furthermore, it shows that the ensemble model performed better than any other model, with an ROC-AUC of 0.957 and accuracy of 0.912. Thus, it is our final model. The second best performing models were Boosted Tree and Elastic Net. Boosted Tree had a higher performing ROC-AUC of 0.9534, while Elastic Net had 0.9533, but Elastic Net had a higher performing accuracy 0.9075. Since the models performance were close, Elastic Net's runtime of 55.65 seconds would make it the second-best performing model. 
 
 ## Final Model Analysis
 
