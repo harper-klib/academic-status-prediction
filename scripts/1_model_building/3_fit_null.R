@@ -52,6 +52,13 @@ tictoc_null_og <- tibble(
   runtime = end_time - start_time
 )
 
+# outcome metric
+null_roc_auc_metric <- show_best(null_fit, metric = "roc_auc")
+
+null_acc_metric <- show_best(null_fit, metric = "accuracy")
+
 # save results ----------
 save(null_fit, file = here("results/null_fit.rda"))
+save(null_roc_auc_metric, file = "results/null_roc_auc_metric.rda")
+save(null_acc_metric, file = "results/null_acc_metric.rda")
 save(tictoc_null_og, file = "results/tictoc_null_og.rda")
