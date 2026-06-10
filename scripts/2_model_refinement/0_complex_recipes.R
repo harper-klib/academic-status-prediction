@@ -22,6 +22,7 @@ rec_complex <- recipe(academic_status ~ ., data = academics_train) |>
     terms = ~ age_at_enrollment:starts_with("marital_status_") +  
       starts_with("tuition_fees_up_to_date_"):starts_with("debtor_")
   ) |>
+  step_zv(all_predictors()) |> # added after en model failed 
   step_normalize(all_numeric_predictors(), -all_outcomes())
 
 rec_complex |>  prep() |>  bake(new_data = NULL)

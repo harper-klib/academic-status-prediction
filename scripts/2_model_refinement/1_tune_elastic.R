@@ -16,7 +16,7 @@ load(here("data/clean/academics_fold.rda"))
 
 # parallel processing ----
 set.seed(301)
-num_cores <- availableCores(logical = FALSE)/2
+num_cores <- 3
 plan(multisession, workers = num_cores)
 
 # model specifications ----
