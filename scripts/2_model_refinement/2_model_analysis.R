@@ -17,6 +17,7 @@ load("results/tuned_mars_2.rda")
 # en 
 best_elastic <- select_best(tuned_elastic_2, metric = "roc_auc")
 
+# 0.953
 elastic_results <- collect_metrics(tuned_elastic_2) %>% 
   semi_join(best_elastic, by = c("penalty", "mixture")) %>% 
   filter(.metric %in% c("roc_auc")) %>% 
@@ -29,8 +30,8 @@ bt_roc_auc_2 <- show_best(tuned_bt_2, metric = "roc_auc")
 bt_acc_2 <- show_best(tuned_bt_2, metric = "accuracy")
 
 # mars 
-mars_roc_auc <- show_best(tuned_mars, metric = "roc_auc")
+mars_roc_auc_2 <- show_best(tuned_mars_2, metric = "roc_auc") # 0.953
 
-mars_accuracy <- show_best(tuned_mars, metric = "accuracy")
+mars_accuracy_2 <- show_best(tuned_mars_2, metric = "accuracy")
 
 # save ----
