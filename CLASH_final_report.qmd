@@ -97,4 +97,14 @@ As we mentioned in the methods section, we used ROC-AUC as our primary metric an
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.
 
 ## Appendix: Tuning Analysis 
+For the elastic net model, there was no need to explore further due to no increases in ROC AUC on the border values. This can be seen in @fig-1.
 
+![Elastic Net Tuning](plots/en_param.png){#fig-1}
+
+For the boosted trees model, based on @fig-2, many tuning adjustments could be made. The number of trees barely affected the ROC AUC, so I just locked the value to 500 (the best one). A greater number of randomly selected predictors at each split led to higher ROC AUC values, so we shifted the range higher. A lower minimal node value led to higher ROC AUC values, so we specified to a lower range. Finally, the learning rate range seemed adequate. 
+
+![Boosted Trees Tuning](plots/bt_param.png){#fig-2}
+
+For the MARS model, the range for degree of interaction was adequate. We increased the range for the number of model terms since the ROC AUC seemed to increased when the degree of interaction was 2. This can be seen in @fig-3.
+
+![MARS Tuning](plots/mars_param.png){#fig-3}
