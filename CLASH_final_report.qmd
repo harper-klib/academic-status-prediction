@@ -92,6 +92,7 @@ As we mentioned in the methods section, we used ROC-AUC as our primary metric an
 ## Conclusion
 
 ## Comment on Generative AI Use
+Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to degree of interaction hyperparameter.  
 
 ## References 
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.

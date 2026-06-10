@@ -1,6 +1,6 @@
 # Predicting Student's Academic Completion
 # Data Science 3 with R (STAT 301-3)
-# Define and  better tune mars 
+# Define and better tune mars 
 
 library(tidymodels)
 library(tidyverse)
@@ -11,7 +11,7 @@ library(stacks)
 
 tidymodels_prefer()
 
-load("recipes/rec_complex.rda")
+load("recipes/rec_basic.rda") # also does not need interactions 
 load("data/clean/academics_fold.rda")
 
 # set seed
@@ -32,7 +32,7 @@ mars_spec <- mars(
 # define workflow 
 mars_wkflow <- workflow() %>% 
   add_model(mars_spec) %>% 
-  add_recipe(rec_complex)
+  add_recipe(rec_basic)
 
 # params and grid 
 mars_params <- extract_parameter_set_dials(mars_spec) %>% 
@@ -51,7 +51,7 @@ tic.clearlog() # clear log
 tic("mars_complex") # start clock
 
 # tuning 
-tuned_mars <- tune_grid(
+tuned_mars_2 <- tune_grid(
   mars_wkflow, 
   resamples = academics_fold,
   grid = mars_grid,
