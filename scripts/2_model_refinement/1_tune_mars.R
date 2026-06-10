@@ -71,8 +71,18 @@ tictoc_mars_complex <- tibble(
   runtime = end_time - start_time
 )
 
+# tuning for ensemble stack 
+tuned_mars_ensemble <- tune_grid(
+  mars_wkflow, 
+  resamples = academics_fold,
+  grid = mars_grid,
+  metrics = metric_set(roc_auc, accuracy),
+  control = control_stack_grid()
+)
+
 # save tuning and metrics files 
 save(tuned_mars_2, file = here("results/tuned_mars_2.rda"))
+save(tuned_mars_ensemble, file = here("results/tuned_mars_ensemble.rda"))
 save(
   tictoc_mars_complex, 
   file = "results/tictoc_mars_complex.rda"
