@@ -62,6 +62,13 @@ tictoc_en_og <- tibble(
   runtime = end_time - start_time
 )
 
+# outcome metric
+en_roc_auc_metric <- show_best(tuned_elastic, metric = "roc_auc")
+
+en_acc_metric <- show_best(tuned_elastic, metric = "accuracy")
+
 save(tuned_elastic,
      file = here("results/tuned_elastic.rda"))
+save(en_roc_auc_metric, file = "results/en_roc_auc_metric.rda")
+save(en_acc_metric, file = "results/en_acc_metric.rda")
 save(tictoc_en_og, file = "results/tictoc_en_og.rda")
