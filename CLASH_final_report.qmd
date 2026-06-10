@@ -88,12 +88,49 @@ The models we chose to refine were the Ensemble model, Elastic Net model, Booste
 
 For the Elastic Net model, we specified a smaller range for penalty and used a complex recipe that considered interactions. For the Boosted Trees model, we kept the same simple trees recipe, but kept trees a constant value of 500, kept the same range for learning rate, decreased the range for minimal node size, and increased the range for the number of randomly selected predictors at each split. For the MARS model, we kept the same simple and linear based recipe, but increased the range for the number of terms. Despite all these refinements, the models showed no increase in ROC AUC. 
 
+For the Ensemble Model, we incorporated and stacked the refined Elastic Net, Boosted Tree and MARS model to make our final model. We specified a wide range from 1e-6 to 2 because it was able to reveal where the performance cliff was and ensure the selected penalty balances model complexity (8 members retained) with predictive performance. 
+
+```{r, echo=FALSE}
+#| label: tbl-model-metrics
+#| tbl-cap: "Model Refinement Metrics"
+
+load("results/model_comparison_table.rda")
+
+knitr::kable(model_comparison_table)
+
+```
+@tbl-model-metrics shows the final results, with the mean ROC-AUC, mean accuracy, standard errors and runtimes. The ensemble runtime is short because it incorporates the results of the previous run models and blends them. Furthermore, it shows that the ensemble model performed better than any other model, with an ROC-AUC of 0.9957 and accuracy of 0.912. Thus, it is our final model. The second best performing models were Boosted Tree and Elastic Net. Boosted Tree had a higher performing ROC-AUC of 0.9534, while Elastic Net had 0.9533, but Elastic Net had a higher performing accuracy 0.9075. Since the models performance were close, Elastic Net's runtime of 55.65 seconds would make it the second-best performing model. 
+
 ## Final Model Analysis
+
+```{r, echo=FALSE}
+#| label: tbl-final-model-results
+#| tbl-cap: "Final Model Metric Results"
+
+load("results/ensemble_metrics.rda")
+
+knitr::kable(ensemble_metrics)
+
+```
+As shown in @final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates exellent performance.
+
+```{r, echo=FALSE}
+#| label: fig-final-model-conf-matrix
+#| tbl-cap: "Confusion Matrix"
+
+load("results/conf_matrix_visual.rda")
+
+conf_matrix_visual
+
+```
+@fig-final-model-conf-matrix is a confusion matrix to illustrate how the model performed, on the test dataset, in terms of distinguishing between the classes. These results are not surprising as there were more graduate observations than dropout. Thus, it is intuitive that the model would have more false negatives due to the slight class imbalance. Overall, using a finalized ensemble model that incorporates elements from the highest performing tree, linear, and non-parametric model, which all have been optimally tuned, was worthwhile as not only was there improvement, the model was able to optimally distinguish between the classes.
 
 ## Conclusion
 
+Overall, the final model was able to accurately predict if a student graduates or dropouts. This suggests that by analyzing different factors like attendance, previous qualification, parents, etc., we can identify students, and potentially intervene, who may be at risk of dropping out. These results indicate that dropping out is not random, but instead can be attributed to systemic factors related to demographic and socioeconomic outcomes. Thus, there should be attention to students who may be at risk so institutions can provide adequate resources like tutoring or mental health support. Future research can take this research question on a larger scale and analyze larger institutional factors that may impact students risk of dropping out. Ultimately, these results can be built on and enhanced to deeply understand how different variables interact and compound to shape student's decisions regarding their education. 
+
 ## Comment on Generative AI Use
-Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to degree of interaction hyperparameter.  
+Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to degree of interaction hyperparameter. Claude AI was used to help determine the blending stack for the final ensemble model. It was also used to help combine the results for the final metric comparison table. 
 
 ## References 
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.
