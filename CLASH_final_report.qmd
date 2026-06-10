@@ -112,7 +112,7 @@ load("results/ensemble_metrics.rda")
 knitr::kable(ensemble_metrics)
 
 ```
-As shown in @final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates exellent performance.
+As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates exellent performance.
 
 ```{r, echo=FALSE}
 #| label: fig-final-model-conf-matrix
@@ -147,3 +147,19 @@ For the boosted trees model, based on @fig-2, many tuning adjustments could be m
 For the MARS model, the range for degree of interaction was adequate. We increased the range for the number of model terms since the ROC AUC seemed to increased when the degree of interaction was 2. This can be seen in @fig-3.
 
 ![MARS Tuning](plots/mars_param.png){#fig-3}
+
+@fig-ensemble-1 shows how the ensemble retains 8 members across three model types, with MARS and Boosted Tree receiving the largest stacking coefficients. These results mean they contribute most to the ensemble's final performance and predictions. Also, these results suggest the ensemble leverages diversity across the model types instead of relying on just one.
+
+```{r, echo=FALSE}
+#| label: fig-ensemble-1
+#| fig-cap: "Ensemble Tuning 1"
+knitr::include_graphics("plots/ensemble_1.png")
+```
+
+Performance metrics and the 8 members remain basically flat across all penalties from 1e-6 to 0.1, indicating the ensemble is robust to regularization in that range. Beyond this penalty, the performance drops sharply and the number of members goes to 0. These results mean that the blending lasso is shrinking almost all member weights to 0 and the ensemble performance deteriorates. Thus, 0.1 is the largest penalty that preserves a good performing ensemble model. This is shown in @fig-ensemble-2.
+
+```{r, echo=FALSE}
+#| label: fig-ensemble-2
+#| fig-cap: "Ensemble Tuning 2"
+knitr::include_graphics("plots/ensemble_2.png")
+```
