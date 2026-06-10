@@ -84,8 +84,10 @@ To compare performance across all of these model types we chose ROC-AUC as the p
 ## Model Building and Selection Results
 As we mentioned in the methods section, we used ROC-AUC as our primary metric and Accuracy as our secondary metric to determine the winning model.
 
-
 ## Model Refinement 
+The models we chose to refine were the Ensemble model, Elastic Net model, Boosted Trees model, and the MARS model. These models had the highest ROC AUC scores. Additionally, we chose these models since they were different enough from each other to consider further modifications. For more in depth tuning parameter analysis, check out @sec-appendix-tuning. 
+
+For the Elastic Net model, we specified a smaller range for penalty and used a complex recipe that considered interactions. For the Boosted Trees model, we kept the same simple trees recipe, but kept trees a constant value of 500, kept the same range for learning rate, decreased the range for minimal node size, and increased the range for the number of randomly selected predictors at each split. For the MARS model, we kept the same simple and linear based recipe, but increased the range for the number of terms. Despite all these refinements, the models showed no increase in ROC AUC. 
 
 ## Final Model Analysis
 
@@ -97,7 +99,7 @@ Gemini was used to debug code as well as to determine that MARS model works best
 ## References 
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.
 
-## Appendix: Tuning Analysis 
+## Appendix: Tuning Analysis {#sec-appendix-tuning}
 For the elastic net model, there was no need to explore further due to no increases in ROC AUC on the border values. This can be seen in @fig-1.
 
 ![Elastic Net Tuning](plots/en_param.png){#fig-1}

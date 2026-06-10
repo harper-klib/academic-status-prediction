@@ -30,6 +30,7 @@ elastic_results <- collect_metrics(tuned_elastic_2) %>%
 tictoc_en_complex
 
 # bt
+# 0.953
 bt_roc_auc_2 <- show_best(tuned_bt_2, metric = "roc_auc")
 
 bt_acc_2 <- show_best(tuned_bt_2, metric = "accuracy")
