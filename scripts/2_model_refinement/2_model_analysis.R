@@ -11,7 +11,10 @@ tidymodels_prefer()
 
 # load data ----
 load("results/tuned_elastic_2.rda")
+load("results/tuned_bt_2.rda")
+load("results/tuned_mars_2.rda")
 
+# en 
 best_elastic <- select_best(tuned_elastic_2, metric = "roc_auc")
 
 elastic_results <- collect_metrics(tuned_elastic_2) %>% 
@@ -19,3 +22,15 @@ elastic_results <- collect_metrics(tuned_elastic_2) %>%
   filter(.metric %in% c("roc_auc")) %>% 
   select(.metric, mean, std_err, penalty, mixture) %>% 
   mutate(model = "Elastic Net Logistic Regression")
+
+# bt
+bt_roc_auc_2 <- show_best(tuned_bt_2, metric = "roc_auc")
+
+bt_acc_2 <- show_best(tuned_bt_2, metric = "accuracy")
+
+# mars 
+mars_roc_auc <- show_best(tuned_mars, metric = "roc_auc")
+
+mars_accuracy <- show_best(tuned_mars, metric = "accuracy")
+
+# save ----

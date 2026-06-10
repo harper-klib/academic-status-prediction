@@ -7,6 +7,7 @@ library(tidyverse)
 library(here)
 library(future)
 library(tictoc)
+library(stacks)
 
 tidymodels_prefer()
 
@@ -69,5 +70,5 @@ save(tuned_elastic_2,
      file = here("results/tuned_elastic_2.rda"))
 save(
   tictoc_en_complex, 
-  file = "results/tictoc_mlp_complex.rda"
+  file = "results/tictoc_en_complex.rda"
 )
