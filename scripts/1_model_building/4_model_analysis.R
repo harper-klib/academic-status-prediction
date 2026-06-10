@@ -85,6 +85,7 @@ svm_roc_auc_metric # 0.949
 # Comparison Table --------------------------------------------------------
 
 # collect results per model 
+best_null <- select_best(null_fit, metric = "roc_auc")
 null_results <- collect_metrics(null_fit) %>%
   filter(.metric %in% c("roc_auc", "accuracy")) %>%
   select(.metric, mean) %>%
@@ -130,7 +131,7 @@ nn_results <- collect_metrics(tuned_nn) %>%
 
 best_rf <- select_best(tuned_rf, metric = "roc_auc")
 rf_results <- collect_metrics(tuned_rf) %>%
-  semi_join(best_rf, by = c("mtry", "min_n")) %>%
+  semi_join(best_rf, by = c("trees", "mtry", "min_n")) %>%
   filter(.metric %in% c("roc_auc", "accuracy")) %>%
   select(.metric, mean) %>%
   group_by(.metric) %>%
@@ -142,7 +143,7 @@ rf_results <- collect_metrics(tuned_rf) %>%
 
 best_bt <- select_best(tuned_bt, metric = "roc_auc")
 bt_results <- collect_metrics(tuned_bt) %>%
-  semi_join(best_bt, by = c("mtry", "min_n", "learn_rate")) %>%
+  semi_join(best_bt, by = c("trees", "mtry", "min_n", "learn_rate")) %>%
   filter(.metric %in% c("roc_auc", "accuracy")) %>%
   select(.metric, mean) %>%
   group_by(.metric) %>%
@@ -193,3 +194,55 @@ og_models_comp_table <- bind_rows(
 
 # Save
 save(og_models_comp_table, file = "results/og_models_comp_table.rda")
+
+
+# Best tuning parameters per model type -----------------------------------
+
+elastic_params <- best_elastic %>%
+  select(penalty, mixture) %>%
+  mutate(model = "Elastic Net")
+
+knn_params <- best_knn %>%
+  select(neighbors) %>%
+  mutate(model = "K-Nearest Neighbors")
+
+mars_params <- best_mars %>%
+  select(num_terms, prod_degree) %>%
+  mutate(model = "MARS")
+
+nn_params <- best_nn %>%
+  select(hidden_units, penalty) %>%
+  mutate(model = "Neural Network")
+
+rf_params <- best_rf %>%
+  select(trees, mtry, min_n) %>%
+  mutate(model = "Random Forest")
+
+bt_params <- best_bt %>%
+  select(trees, mtry, min_n, learn_rate) %>%
+  mutate(model = "Boosted Trees")
+
+svm_params <- best_svm %>%
+  select(cost, rbf_sigma) %>%
+  mutate(model = "SVM")
+
+best_params_table <- bind_rows(
+  elastic_params,
+  knn_params,
+  mars_params,
+  nn_params,
+  rf_params,
+  bt_params,
+  svm_params
+) %>%
+  select(model, everything()) %>%
+  pivot_longer(
+    cols = -model,
+    names_to = "parameter",
+    values_to = "value",
+    values_drop_na = TRUE
+  ) %>%
+  mutate(value = round(value, 3)) %>%
+  arrange(model)
+
+save(best_params_table, file = "results/best_params_table.rda")

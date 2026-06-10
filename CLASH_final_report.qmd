@@ -81,7 +81,34 @@ Our final model is the ensemble model, which as we mentioned, combined the boost
 To compare performance across all of these model types we chose ROC-AUC as the primary metric. It measures how well the model distinguishes between the classes (Dropout and Graduate) across all classification thresholds. ROC-AUC measures how well our models distinguish the positive class from the negative class. We will also use Accuracy as a secondary metric. Because our dataset has a moderate imbalance, Accuracy can be misleading, as the model could perform well by predicting the majority class, Graduate, most of the time. Accuracy is useful as a secondary metric as it is interpretable and easy to communicate for a general understanding of model performance.
 
 ## Model Building and Selection Results
-As we mentioned in the methods section, we used ROC-AUC as our primary metric and Accuracy as our secondary metric to determine the winning model. 
+As we mentioned in the methods section, we used ROC-AUC as our primary metric and Accuracy as our secondary metric to determine the winning model. @tbl-1 displays the best performing model of each of our model types, including their ROC-AUC, Accuracy, and computation time. Based on these results, we selected the ensemble, boosted tree, elastic net, and MARS models for further refinement. The first three models were selected because they had the best performance on our primary metric, ROC-AUC. The fourth model, on the other hand, was selected because its runtime was much shorter than the other three models, with only a slightly worse ROC-AUC and Accuracy. We wanted to be sure to refine our best performing models, but we also thought it was valuable to continue working with a model with a short runtime. All of the runtimes were calculated on a Macbook Pro with MacOS 14.6 and 12 cores. 
+
+If further tuning were to be explored with all of these models, their best hyperparameter values give us an idea of how to adjust tuning ranges in the future. All the best hyperparameter values for each model can be viewed in @tbl-2. For the boosted tree model, the minimum trees tuning range should probably be decreased or kept at a static 500 because the best number of trees was 500, which was the minimum of the range we used. The tuning range for neighbors in the k-nearest neighbors model should have its maximum increased because the best model used 40 neighbors, which was the maximum of the range. Additionally, the tuning range for trees in the random forest model should be lowered or kept at a static 400 because 400 was the best value, and that was the minimum of the range we used. All of the other parameters for these models had best values that were comfortably in the tuning ranges, so they don't indicate a need for adjustment.
+```{r}
+#| echo: false
+
+library(tidyverse)
+library(tidymodels)
+tidymodels_prefer()
+```
+
+```{r}
+#| label: tbl-1
+#| tbl-cap: "Metric and computation time comparison for nine initial models."
+#| echo: false
+
+load(here::here("results/og_models_comp_table.rda"))
+knitr::kable(og_models_comp_table)
+```
+
+```{r}
+#| label: tbl-2
+#| tbl-cap: "Best tuning parameters for the nine initial models."
+#| echo: false
+
+load(here::here("results/best_params_table.rda"))
+knitr::kable(best_params_table)
+```
 
 ## Model Refinement 
 The models we chose to refine were the Ensemble model, Elastic Net model, Boosted Trees model, and the MARS model. These models had the highest ROC AUC scores. Additionally, we chose these models since they were different enough from each other to consider further modifications. For more in depth tuning parameter analysis, check out @sec-appendix-tuning. 
@@ -94,6 +121,8 @@ For the Elastic Net model, we specified a smaller range for penalty and used a c
 
 ## Comment on Generative AI Use
 Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to degree of interaction hyperparameter.  
+
+Claude was used to help with formatting the tables in the Model Building & Selection Results section neatly. 
 
 ## References 
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.
