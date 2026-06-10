@@ -1,5 +1,91 @@
 ---
 title: "Executive Summary"
-format: html
+subtitle: |
+  | Predicting Student's Academic Completion
+  | Data Science 3 with R (STAT 301-3)
+author:
+  - name: Harper Klibanoff
+  - name: Samantha Cerda 
+  - name: Lidia Mora Gallegos
+  - name: Cecilia Jacobson
+date: today
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 4
+    toc-location: left
+    embed-resources: true
+    code-fold: false
+    link-external-newwindow: true
+
+execute:
+  warning: false
+
+from: markdown+emoji
+reference-location: margin
+citation-location: margin 
 ---
+
+::: {.callout-tip icon=false}
+
+## Github Repo Link
+
+[Final Project GitHub Repo](https://github.com/stat301-3-2026-spring/final-project-3-clash.git)
+
+:::
+
+## Introduction
+
+The objective of this project is to build a model that predicts whether a student will drop out or graduate from a higher education institution. While the original dataset contains three academic outcomes, this project focuses only on final outcomes: Dropout and Enrolled. It is useful to predict student academic outcomes because it shows that dropping out is not a random decision. Instead, it can have serious consequences for students and is made due to compounding factors. Identifying students who are at risk of dropping-out can allow institutions to instill programs or intervene to effectively support their students. The goal of this project is to use demographic, socioeconomic, and academic data to help predict outcomes. 
+
+This project uses the Student Dropout & Success Prediction Dataset from Kaggle.^[Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.] It was shared on the platform by Adil Shamin and originates from Portuguese higher education institutions. The dataset contains information about students including demographics, academics, educational background, and financial status. 
+
+## Methods
+
+
+
+
+## Findings 
+
+Our final four models were Elastic Net, Boosted Trees, MARS and the Ensemble model. 
+
+```{r, echo=FALSE}
+#| label: tbl-model-metrics
+#| tbl-cap: "Model Refinement Metrics"
+
+load("results/model_comparison_table.rda")
+
+knitr::kable(model_comparison_table)
+
+```
+
+@tbl-model-metrics shows the final 4 models performance. The ensemble model performed better than any other model as it incorporates the previous run models and blends/incorporates the members. It had an ROC-AUC of 0.957 and accuracy of 0.912. While the other models performed well, the ensemble model slightly outperforms. 
+
+```{r, echo=FALSE}
+#| label: tbl-final-model-results
+#| tbl-cap: "Final Model Metric Results"
+
+load("results/ensemble_metrics.rda")
+
+knitr::kable(ensemble_metrics)
+
+```
+As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance on the test dataset. Our classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. 
+
+```{r, echo=FALSE}
+#| label: fig-final-model-conf-matrix
+#| tbl-cap: "Confusion Matrix"
+
+load("results/conf_matrix_visual.rda")
+
+conf_matrix_visual
+
+```
+@fig-final-model-conf-matrix is a confusion matrix to illustrate how the model performed on the test dataset. It is intuitive that the model would have more false negatives due to the slight class imbalance of there being more observations in the graduate class than the dropout class. Overall, using a finalized ensemble model that incorporates elements from the highest performing tree, linear, and non-parametric model, which all have been optimally tuned, was worthwhile as the model was able to optimally distinguish between the classes.
+
+## Conclusion 
+
+Overall, the final model was able to accurately predict if a student graduates or dropouts. The model proves that different demographic, socioeconomic and academic variables are able to predict students' outcomes. Also, it suggests that dropping out is not a random decision, but can be attributed to different circumstances. Future research can build on and enhance these results to understand how to effectively support students who are at risk of dropping out. 
 
