@@ -38,8 +38,8 @@ ggsave(
 ggsave(
   filename = "plots/bt_param.png", 
   plot = bt_param, 
-  width = 6, 
-  height = 4, 
+  width = 8, 
+  height = 6, 
   units = "in"
 )
 
