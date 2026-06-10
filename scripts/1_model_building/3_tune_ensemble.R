@@ -8,6 +8,7 @@ tidymodels_prefer()
 library(here)
 library(future)
 library(stacks)
+library(tictoc)
 
 load("recipes/rec_basic.rda")
 load("data/clean/academics_fold.rda")
@@ -22,12 +23,28 @@ load("results/tuned_nn.rda")
 load("results/tuned_elastic.rda")
 
 # create data stack & fit to training set 
+tic.clearlog() # clear log
+tic("ensemble_og") # start clock
+
 data_stack <- stacks() %>% 
   add_candidates(tuned_nn) %>% 
   add_candidates(tuned_bt) %>% 
   add_candidates(tuned_elastic) %>% 
   blend_predictions() %>% 
   fit_members()
+
+toc(log = TRUE)
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_ensemble_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
+
+save(tictoc_ensemble_og, file = "results/tictoc_ensemble_og.rda")
 
 # predict with new data  
 ensemble_pred <- 

@@ -8,6 +8,7 @@ tidymodels_prefer()
 library(here)
 library(future)
 library(stacks)
+library(tictoc)
 
 load(here("recipes/rec_basic.rda"))
 load(here("data/clean/academics_fold.rda"))
@@ -39,6 +40,9 @@ elastic_workflow <- workflow() %>%
   add_model(elastic_mod) %>% 
   add_recipe(rec_basic)
 
+tic.clearlog() # clear log
+tic("en_og") # start clock
+
 tuned_elastic <- tune_grid(
   elastic_workflow, 
   resamples = academics_fold,
@@ -46,6 +50,18 @@ tuned_elastic <- tune_grid(
   metrics = metric_set(accuracy, roc_auc),
   control = control_stack_grid()
 )
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_en_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
 
 save(tuned_elastic,
      file = here("results/tuned_elastic.rda"))
+save(tictoc_en_og, file = "results/tictoc_en_og.rda")

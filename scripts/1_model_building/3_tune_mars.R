@@ -7,6 +7,7 @@ library(tidyverse)
 tidymodels_prefer()
 library(here)
 library(future)
+library(tictoc)
 
 load("recipes/rec_basic.rda")
 load("data/clean/academics_fold.rda")
@@ -44,12 +45,27 @@ mars_grid <- grid_regular(
 )
 
 # tuning 
+tic.clearlog() # clear log
+tic("mars_og") # start clock
+
 tuned_mars <- tune_grid(
   mars_wkflow, 
   resamples = academics_fold,
   grid = mars_grid,
   metrics = metric_set(roc_auc, accuracy),
   control = control_grid(save_workflow = TRUE)
+)
+
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_mars_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
 )
 
 # metrics
@@ -61,3 +77,4 @@ mars_accuracy <- show_best(tuned_mars, metric = "accuracy")
 save(tuned_mars, file = here("results/tuned_mars.rda"))
 save(mars_roc_auc, file = here("results/mars_roc_auc.rda"))
 save(mars_accuracy, file = here("results/mars_accuracy.rda"))
+save(tictoc_mars_og, file = "results/tictoc_mars_og.rda")

@@ -7,6 +7,7 @@ library(tidymodels)
 library(tidyverse)
 library(here)
 library(future)
+library(tictoc)
 
 tidymodels_prefer()
 
@@ -30,11 +31,27 @@ baseline_workflow <- workflow() %>%
   add_recipe(rec_basic)
 
 # fit model -------------------
+tic.clearlog() # clear log
+tic("null_og") # start clock
+
 null_fit <- baseline_workflow %>% 
   fit_resamples(
     resamples = academics_fold,
     control = control_resamples(save_workflow = TRUE)
   )
 
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_null_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
+
 # save results ----------
 save(null_fit, file = here("results/null_fit.rda"))
+save(tictoc_null_og, file = "results/tictoc_null_og.rda")

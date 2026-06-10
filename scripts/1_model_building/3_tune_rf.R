@@ -7,6 +7,7 @@ library(tidyverse)
 tidymodels_prefer()
 library(here)
 library(future)
+library(tictoc)
 
 load("recipes/rec_basic_tree.rda")
 load("data/clean/academics_fold.rda")
@@ -35,11 +36,25 @@ rf_grid <- grid_regular(rf_params, levels = 5)
 
 # tuning
 set.seed(444)
+tic.clearlog() # clear log
+tic("rf_og") # start clock
 
 metrics <- metric_set(roc_auc, accuracy)
 
 tuned_rf <- tune_grid(rf_wkflow, resamples = academics_fold, metrics = metrics,
                       grid = rf_grid, control = control_grid(save_workflow = TRUE))
+
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_rf_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
 
 # outcome metric
 rf_roc_auc_metric <- show_best(tuned_rf, metric = "roc_auc")
@@ -50,3 +65,4 @@ rf_acc_metric <- show_best(tuned_rf, metric = "accuracy")
 save(tuned_rf, file = "results/tuned_rf.rda")
 save(rf_roc_auc_metric, file = "results/rf_roc_auc_metric.rda")
 save(rf_acc_metric, file = "results/rf_acc_metric.rda")
+save(tictoc_rf_og, file = "results/tictoc_rf_og.rda")

@@ -7,6 +7,7 @@ library(tidyverse)
 tidymodels_prefer()
 library(here)
 library(future)
+library(tictoc)
 
 load("recipes/rec_basic.rda")
 load("data/clean/academics_fold.rda")
@@ -37,11 +38,25 @@ svm_grid <- grid_regular(svm_params, levels = 5)
 
 # tuning
 set.seed(444)
+tic.clearlog() # clear log
+tic("svm_og") # start clock
 
 metrics <- metric_set(roc_auc, accuracy)
 
 tuned_svm <- tune_grid(svm_wkflow, resamples = academics_fold, metrics = metrics,
                        grid = svm_grid, control = control_grid(save_workflow = TRUE))
+
+toc(log = TRUE)
+
+# Extract runtime info
+time_log <- tic.log(format = FALSE)
+
+tictoc_svm_og <- tibble(
+  model = time_log[[1]]$msg,
+  start_time = time_log[[1]]$tic,
+  end_time = time_log[[1]]$toc,
+  runtime = end_time - start_time
+)
 
 # outcome metric
 svm_roc_auc_metric <- show_best(tuned_svm, metric = "roc_auc")
@@ -52,3 +67,4 @@ svm_acc_metric <- show_best(tuned_svm, metric = "accuracy")
 save(tuned_svm, file = "results/tuned_svm.rda")
 save(svm_roc_auc_metric, file = "results/svm_roc_auc_metric.rda")
 save(svm_acc_metric, file = "results/svm_acc_metric.rda")
+save(tictoc_svm_og, file = "results/tictoc_svm_og.rda")
