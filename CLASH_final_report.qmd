@@ -83,7 +83,7 @@ To compare performance across all of these model types we chose ROC-AUC as the p
 ## Model Building and Selection Results
 As we mentioned in the methods section, we used ROC-AUC as our primary metric and Accuracy as our secondary metric to determine the winning model. @tbl-1 displays the best performing model of each of our model types, including their ROC-AUC, Accuracy, and computation time. Based on these results, we selected the ensemble, boosted tree, elastic net, and MARS models for further refinement. The first three models were selected because they had the best performance on our primary metric, ROC-AUC. The fourth model, on the other hand, was selected because its runtime was much shorter than the other three models, with only a slightly worse ROC-AUC and Accuracy. We wanted to be sure to refine our best performing models, but we also thought it was valuable to continue working with a model with a short runtime. All of the runtimes were calculated on a Macbook Pro with MacOS 14.6 and 12 cores. 
 
-If further tuning were to be explored with all of these models, their best hyperparameter values give us an idea of how to adjust tuning ranges in the future. All the best hyperparameter values for each model can be viewed in @tbl-2. For the boosted tree model, the minimum trees tuning range should probably be decreased or kept at a static 500 because the best number of trees was 500, which was the minimum of the range we used. The tuning range for neighbors in the k-nearest neighbors model should have its maximum increased because the best model used 40 neighbors, which was the maximum of the range. Additionally, the tuning range for trees in the random forest model should be lowered or kept at a static 400 because 400 was the best value, and that was the minimum of the range we used. All of the other parameters for these models had best values that were comfortably in the tuning ranges, so they don't indicate a need for adjustment.
+If further tuning were to be explored with all of these models, their best hyperparameter values give us an idea of how to adjust tuning ranges in the future. All the best hyperparameter values for each model can be viewed in @tbl-2. For the boosted tree model, the minimum trees tuning range should probably be decreased or kept at a static 500 because the best number of trees was 500, which was the minimum of the range we used. The tuning range for neighbors in the k-nearest neighbors model should have its maximum increased because the best model used 40 neighbors, which was the maximum of the range. Additionally, the tuning range for trees in the random forest model should be lowered or kept at a static 400 because 400 was the best value, and that was the minimum of the range we used. 
 ```{r}
 #| echo: false
 
@@ -114,7 +114,6 @@ Feature engineering differences appeared to matter depending on the model type. 
 
 Overall, model results were not suprising. It was somewhat expected that the ensemble model would perform best because it combined several different model types rather than relying on a single modeling approach. The ensemble was able to benefit from the strengths of linear, tree-based, and nonlinear models. It was also not surprising that boosted trees performed well because tree-based methods are often effective at capturing patterns and relationships in data. However, elastic net’s performance was notable because it achieved a ROC AUC similar to that of boosted trees while being much more computationally efficient. 
 
-
 ## Model Refinement 
 The models we chose to refine were the Ensemble model, Elastic Net model, Boosted Trees model, and the MARS model. These models had the highest ROC AUC scores. Additionally, we chose these models since they were different enough from each other to consider further modifications. For more in depth tuning parameter analysis, check out @sec-appendix-tuning. 
 
@@ -131,6 +130,7 @@ load("results/model_comparison_table.rda")
 knitr::kable(model_comparison_table)
 
 ```
+
 @tbl-model-metrics shows the final results, with the mean ROC-AUC, mean accuracy, standard errors and runtimes. The ensemble runtime is short because it incorporates the results of the previous run models and blends them. Furthermore, it shows that the ensemble model performed better than any other model, with an ROC-AUC of 0.957 and accuracy of 0.912. Thus, it is our final model. The second best performing models were Boosted Tree and Elastic Net. Boosted Tree had a higher performing ROC-AUC of 0.9534, while Elastic Net had 0.9533, but Elastic Net had a higher performing accuracy 0.9075. Since the models performance were close, Elastic Net's runtime of 55.65 seconds would make it the second-best performing model. 
 
 ## Final Model Analysis
@@ -144,7 +144,8 @@ load("results/ensemble_metrics.rda")
 knitr::kable(ensemble_metrics)
 
 ```
-As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates exellent performance.
+
+As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates excellent performance.
 
 ```{r, echo=FALSE}
 #| label: fig-final-model-conf-matrix
@@ -155,6 +156,7 @@ load("results/conf_matrix_visual.rda")
 conf_matrix_visual
 
 ```
+
 @fig-final-model-conf-matrix is a confusion matrix to illustrate how the model performed, on the test dataset, in terms of distinguishing between the classes. These results are not surprising as there were more graduate observations than dropout. Thus, it is intuitive that the model would have more false negatives due to the slight class imbalance. Overall, using a finalized ensemble model that incorporates elements from the highest performing tree, linear, and non-parametric model, which all have been optimally tuned, was worthwhile as not only was there improvement, the model was able to optimally distinguish between the classes.
 
 ## Conclusion
@@ -162,9 +164,7 @@ conf_matrix_visual
 Overall, the final model was able to accurately predict if a student graduates or dropouts. This suggests that by analyzing different factors like attendance, previous qualification, parents, etc., we can identify students, and potentially intervene, who may be at risk of dropping out. These results indicate that dropping out is not random, but instead can be attributed to systemic factors related to demographic and socioeconomic outcomes. Thus, there should be attention to students who may be at risk so institutions can provide adequate resources like tutoring or mental health support. Future research can take this research question on a larger scale and analyze larger institutional factors that may impact students risk of dropping out. Ultimately, these results can be built on and enhanced to deeply understand how different variables interact and compound to shape student's decisions regarding their education. 
 
 ## Comment on Generative AI Use
-Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to degree of interaction hyperparameter. Claude AI was used to help determine the blending stack for the final ensemble model. It was also used to help combine the results for the final metric comparison table. 
-
-Claude was used to help with formatting the tables in the Model Building & Selection Results section neatly. 
+Gemini was used to debug code as well as to determine that MARS model works best without interaction terms due to the degree of interaction hyperparameter. Claude was used to help determine the blending stack for the final ensemble model. It was also used to help combine the results for the final metric comparison table. Claude was also used to help with formatting the tables in the Model Building & Selection Results section neatly. 
 
 ## References 
 Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.

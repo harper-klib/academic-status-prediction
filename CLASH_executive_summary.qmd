@@ -36,20 +36,15 @@ citation-location: margin
 
 :::
 
-## Introduction
+## Purpose
 
 The objective of this project is to build a model that predicts whether a student will drop out or graduate from a higher education institution. While the original dataset contains three academic outcomes, this project focuses only on final outcomes: Dropout and Enrolled. It is useful to predict student academic outcomes because it shows that dropping out is not a random decision. Instead, it can have serious consequences for students and is made due to compounding factors. Identifying students who are at risk of dropping-out can allow institutions to instill programs or intervene to effectively support their students. The goal of this project is to use demographic, socioeconomic, and academic data to help predict outcomes. 
 
 This project uses the Student Dropout & Success Prediction Dataset from Kaggle.^[Shamim, Adil. *Student Dropout & Success Prediction Dataset.* Kaggle, 23 April 2025. Available at: <https://www.kaggle.com/datasets/adilshamim8/predict-students-dropout-and-academic-success>. Accessed 26 April 2026.] It was shared on the platform by Adil Shamin and originates from Portuguese higher education institutions. The dataset contains information about students including demographics, academics, educational background, and financial status. 
 
-## Methods
-
-
-
-
 ## Findings 
 
-Our final four models were Elastic Net, Boosted Trees, MARS and the Ensemble model. 
+Briefly, we explored 9 initial models and refined 4 models in order to arrive to our final model. Our refined models were Elastic Net, Boosted Trees, MARS, and the Ensemble model. 
 
 ```{r, echo=FALSE}
 #| label: tbl-model-metrics
@@ -72,6 +67,7 @@ load("results/ensemble_metrics.rda")
 knitr::kable(ensemble_metrics)
 
 ```
+
 As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance on the test dataset. Our classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. 
 
 ```{r, echo=FALSE}
@@ -89,3 +85,5 @@ conf_matrix_visual
 
 Overall, the final model was able to accurately predict if a student graduates or dropouts. The model proves that different demographic, socioeconomic and academic variables are able to predict students' outcomes. Also, it suggests that dropping out is not a random decision, but can be attributed to different circumstances. Future research can build on and enhance these results to understand how to effectively support students who are at risk of dropping out. 
 
+## Comment on Generative AI Use
+Gemini and Claude were used for either code debugging or for styling table formats. 
