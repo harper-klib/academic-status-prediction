@@ -98,7 +98,16 @@ tidymodels_prefer()
 #| echo: false
 
 load(here::here("results/og_models_comp_table.rda"))
-knitr::kable(og_models_comp_table)
+
+og_models_comp_table %>% 
+  rename(
+    'Model' = model,
+    'ROC AUC' = roc_auc,
+    'Accuracy' = accuracy,
+    "Computation Time" = comp_time
+  ) %>% 
+  knitr::kable()
+
 ```
 
 ```{r}
@@ -107,7 +116,13 @@ knitr::kable(og_models_comp_table)
 #| echo: false
 
 load(here::here("results/best_params_table.rda"))
-knitr::kable(best_params_table)
+best_params_table %>% 
+  rename(
+    'Model' = model,
+    'Parameter' = parameter,
+    'Value' = value
+  ) %>% 
+  knitr::kable()
 ```
 
 Feature engineering differences appeared to matter depending on the model type. The linear-based models used a basic recipe with dummy encoding, near-zero variance filtering, and normalization. The tree-based models used a tree recipe that did not normalize predictors and used one-hot encoding. A more complex recipe with interaction terms was explored for the elastic net model. However, the refined model did not show an increase in ROC-AUC. This was somewhat surprising because interaction terms are often useful in linear models for capturing relationships that may not be represented by the model at first. The lack of significant improvement suggests that the original predictors and basic preprocessing steps already captured most of the relevant predictive information in the dataset. 
@@ -127,8 +142,16 @@ For the Ensemble Model, we incorporated and stacked the refined Elastic Net, Boo
 #| tbl-cap: "Model Refinement Metrics"
 
 load("results/model_comparison_table.rda")
-
-knitr::kable(model_comparison_table)
+model_comparison_table %>% 
+  rename(
+    'Model' = model,
+    'ROC AUC Mean' = roc_auc_mean,
+    'ROC AUC Std. Error' = roc_auc_std_err,
+    'Accuracy Mean' = accuracy_mean,
+    'Accuracy Std. Error' = accuracy_std_err,
+    'Runtime' = runtime
+  ) %>% 
+  knitr::kable()
 
 ```
 @tbl-model-metrics shows the final results, with the mean ROC-AUC, mean accuracy, standard errors and runtimes. The ensemble runtime is short because it incorporates the results of the previous run models and blends them. Furthermore, it shows that the ensemble model performed better than any other model, with an ROC-AUC of 0.957 and accuracy of 0.912. Thus, it is our final model. The second best performing models were Boosted Tree and Elastic Net. Boosted Tree had a higher performing ROC-AUC of 0.9534, while Elastic Net had 0.9533, but Elastic Net had a higher performing accuracy 0.9075. Since the models performance were close, Elastic Net's runtime of 55.65 seconds would make it the second-best performing model. 
@@ -140,8 +163,13 @@ knitr::kable(model_comparison_table)
 #| tbl-cap: "Final Model Metric Results"
 
 load("results/ensemble_metrics.rda")
-
-knitr::kable(ensemble_metrics)
+ensemble_metrics |> 
+  rename(
+    'Metric' = .metric,
+    'Estimator' = .estimator,
+    'Estimate' = .estimate
+  ) |> 
+  knitr::kable() 
 
 ```
 As shown in @tbl-final-model-results, the final ensemble model had an ROC-AUC of 0.952, indicating good performance. The model was able to display outstanding predictive performance and indicates that the classification model has a high overall ability to distinguish between the graduate and drop-out classes across all possible decision thresholds. Furthermore, our secondary metric was accuracy, and our final ensemble model had an accuracy of 0.924, meaning it correctly classified 92.4% of all of the data points. The accuracy metric also indicates exellent performance.
