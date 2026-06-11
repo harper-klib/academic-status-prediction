@@ -46,13 +46,30 @@ This project uses the Student Dropout & Success Prediction Dataset from Kaggle.^
 
 Briefly, we explored 9 initial models and refined 4 models in order to arrive to our final model. Our refined models were Elastic Net, Boosted Trees, MARS, and the Ensemble model. 
 
+```{r}
+#| echo: false
+
+library(tidyverse)
+library(tidymodels)
+tidymodels_prefer()
+```
+
 ```{r, echo=FALSE}
 #| label: tbl-model-metrics
 #| tbl-cap: "Model Refinement Metrics"
 
 load("results/model_comparison_table.rda")
 
-knitr::kable(model_comparison_table)
+model_comparison_table %>% 
+  rename(
+    'Model' = model,
+    'ROC AUC Mean' = roc_auc_mean,
+    'ROC AUC Std. Error' = roc_auc_std_err,
+    'Accuracy Mean' = accuracy_mean,
+    'Accuracy Std. Error' = accuracy_std_err,
+    'Runtime' = runtime
+  ) %>% 
+  knitr::kable()
 
 ```
 
@@ -64,7 +81,13 @@ knitr::kable(model_comparison_table)
 
 load("results/ensemble_metrics.rda")
 
-knitr::kable(ensemble_metrics)
+ensemble_metrics |> 
+  rename(
+    'Metric' = .metric,
+    'Estimator' = .estimator,
+    'Estimate' = .estimate
+  ) |> 
+  knitr::kable() 
 
 ```
 
