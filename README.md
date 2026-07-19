@@ -1,4 +1,8 @@
 ## Basic repo setup for final project
+The objective of this project is to build a model that predicts whether a student 
+will drop out or graduate from a higher education institution. While the original
+dataset contains three academic outcomes, this project focuses only on final 
+outcomes: Dropout and Graduate.
 
 Our data folder contains the dataset used for this project. We also have a memos 
 folder that holds the qmd and html files for both of our progress memos. The plots
